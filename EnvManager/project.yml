@@ -1,0 +1,74 @@
+name: EnvManager
+options:
+  bundleIdPrefix: com.envgui
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+
+schemes:
+  EnvManager:
+    build:
+      targets:
+        EnvManager: all
+        EnvManagerTests: [test]
+        EnvManagerUITests: [test]
+    test:
+      targets:
+        - EnvManagerTests
+        - EnvManagerUITests
+
+targets:
+  EnvManager:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: EnvManager
+        excludes:
+          - "**/*.md"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.envgui.EnvManager
+        INFOPLIST_FILE: EnvManager/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: EnvManager/Resources/EnvManager.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+    entitlements:
+      path: EnvManager/Resources/EnvManager.entitlements
+
+  EnvManagerTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: EnvManagerTests
+    dependencies:
+      - target: EnvManager
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.envgui.EnvManagerTests
+        GENERATE_INFOPLIST_FILE: YES
+
+  EnvManagerUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: EnvManagerUITests
+    dependencies:
+      - target: EnvManager
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.envgui.EnvManagerUITests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        TEST_HOST: ""

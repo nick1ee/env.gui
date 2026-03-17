@@ -1,0 +1,61 @@
+# Xcode
+DerivedData/
+*.xccheckout
+*.moved-to-trash
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xcworkspace/xcuserdata/
+*.xcworkspace/xcshareddata/
+*.xcworkspace/contents.xcworkspacedata
+.swiftpm/xcode/
+
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Build artifacts
+*.o
+*.a
+*.dylib
+*.so
+build/
+
+# Env files (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# AI / Agent
+.claude/
+.cursor/
+.specify/
+specs/
+CLAUDE.md
+agent-transcripts/
+
+# Logs
+*.log
